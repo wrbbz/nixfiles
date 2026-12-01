@@ -53,6 +53,13 @@ in {
               callbackPort = 3118;
             };
           };
+          servers.hackerone = {
+            url = "https://hackerone.com/-/v1/mcp";
+            oauth = {
+              clientId = "d5HEIsfrQSO7rK_z7a0fXDBbKei7VxKj7df3GOQBQ5I";
+              callbackPort = 9384;
+            };
+          };
 
           servers.sentry = {
             # Built from the npm tarball with a vendored lockfile, see
