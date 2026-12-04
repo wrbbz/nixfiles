@@ -39,10 +39,6 @@ in {
         programs.mcp = {
           enable = true;
 
-          servers.glab = {
-            command = lib.getExe pkgs.glab;
-            args = [ "mcp" "serve" ];
-          };
           servers.atlassian.url = "https://mcp.atlassian.com/v2/mcp";
           servers.grafana.url = "https://mcp.grafana.com/mcp";
           servers.cloudflare.url = "https://mcp.cloudflare.com/mcp";
