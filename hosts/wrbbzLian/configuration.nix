@@ -5,7 +5,15 @@
     networkmanager.enable = true;
   };
 
-  # services.resolved.enable = true;
+  # Tailscale owns the default DNS route, so LAN-only wrb.bz names would
+  # never reach the router. resolved sends that zone to it instead.
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNS = [ "192.168.8.1" ];
+      Domains = [ "~wrb.bz" ];
+    };
+  };
 
   programs.tmux = {
     enable = true;
