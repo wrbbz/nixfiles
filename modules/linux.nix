@@ -21,6 +21,7 @@
     ./podman
     ./rbw
     ./steam
+    ./streamcontroller
     ./tailscale
     ./tether
     ./transmission

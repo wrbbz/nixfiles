@@ -104,6 +104,7 @@
     slk.enable = true;
     starship.enable = true;
     steam.enable = true;
+    streamcontroller.enable = true;
     tailscale.enable = true;
     tether = {
       enable = true;
