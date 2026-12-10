@@ -7,7 +7,6 @@
     ./cloudflare
     ./fileSystems
     ./fingerprint
-    ./flatpak
     ./hyprland
     ./jellyfin
     ./keymapp
@@ -16,7 +15,6 @@
     ./nixflix
     ./obs
     ./oo7
-    ./opendeck
     ./opengl
     ./podman
     ./rbw

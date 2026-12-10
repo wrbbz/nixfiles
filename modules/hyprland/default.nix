@@ -83,7 +83,7 @@ in {
 
     home-manager.users.wrbbz = {
       # polkit authentication agent for the session. Without one, every polkit
-      # action that needs auth_self/auth_admin (fprintd-enroll, flatpak,
+      # action that needs auth_self/auth_admin (fprintd-enroll,
       # NetworkManager secrets, ...) is silently denied.
       services.hyprpolkitagent.enable = true;
 

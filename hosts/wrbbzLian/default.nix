@@ -41,7 +41,6 @@
     fingerprint.enable = true;
     do-next.enable = true;
     firefox.enable = true;
-    flatpak.enable = true;
     git = {
       enable = true;
       signing = {
@@ -93,7 +92,6 @@
     nvim.enable = true;
     obs.enable = true;
     oo7.enable = true;
-    opendeck.enable = true;
     opengl.enable = true;
     pass.enable = true;
     podman.enable = true;
