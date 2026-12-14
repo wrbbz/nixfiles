@@ -12,6 +12,7 @@
     settings.Resolve = {
       DNS = [ "192.168.8.1" ];
       Domains = [ "~wrb.bz" ];
+      MulticastDNS = "no";
     };
   };
 
