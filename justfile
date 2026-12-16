@@ -4,17 +4,30 @@ propagate := if os() == "linux" { "doas" } else { "sudo" }
 default:
   @just --list
 
-# Updates flake and only commits lock file (wo push)
-update-dry:
-  git stash
-  git pull
-  {{ if os() == "macos" { "ulimit -n 4096 && " } else { "" } }}nix flake update --option access-tokens "github.com=$(gh auth token)"
-  git commit -m 'reference-update(flake): updates lock file' flake.lock
+# exconnect (VPN-only) is updated only when reachable, otherwise kept as locked.
+# Updates flake, commits lock file and builds the new revision (wo push)
+update:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  {{ if os() == "macos" { "ulimit -n 4096" } else { "" } }}
 
-# Updates flake, commits and push lock file
-update: update-dry
-  git push
-  git stash pop || true
+  # Stash only if there is something to stash, and restore it however we exit
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    git stash push
+    trap 'git stash pop' EXIT
+  fi
+  git pull
+
+  inputs=$(jq -r '.nodes.root.inputs | keys[] | select(. != "exconnect")' flake.lock)
+  if timeout 15 git ls-remote "$(jq -r '.nodes.exconnect.original.url' flake.lock)" HEAD >/dev/null 2>&1; then
+    inputs+=$'\nexconnect'
+  else
+    echo "exconnect is unreachable, keeping its locked revision" >&2
+  fi
+
+  # The flake refuses to build a dirty tree, so the lock is committed before the build
+  export NIX_CONFIG=$'access-tokens = github.com='"$(gh auth token)"$'\ncommit-lock-file-summary = reference-update(flake): updates lock file'
+  nh {{ if os() == "macos" { "darwin" } else { "os" } }} build --commit-lock-file $(printf -- '-U %s ' $inputs) .
 
 # Builds current revision of NixOs
 [linux]
