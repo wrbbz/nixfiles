@@ -70,6 +70,11 @@
       url = "github:lemieux/rfc-skills";
       flake = false;
     };
+
+    # Private, VPN-only. `exit` is an SSH alias (~/.ssh/config.d/git) so the
+    # domain stays out of the repo. Only fetched for hosts that enable
+    # my-config.exconnect; refresh with `just update-exconnect`.
+    exconnect.url = "git+ssh://exit/platform/tailscale/exconnect/exconnect";
   };
 
   outputs =
@@ -154,6 +159,11 @@
                 ++ (lib.optionals (!isDarwin) [
                   sops-nix.nixosModules.sops
                   nixflix.nixosModules.default
+                ])
+                # Read from the host's plain my-config data (not module config),
+                # so hosts without exconnect never force the private input.
+                ++ (lib.optionals (!isDarwin && (my-config.exconnect.enable or false)) [
+                  ./modules/exconnect/config.nix
                 ])
                 ++ [
                   ./modules

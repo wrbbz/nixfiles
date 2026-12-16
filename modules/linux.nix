@@ -5,6 +5,7 @@
     ./bluetooth
     ./boot
     ./cloudflare
+    ./exconnect
     ./fileSystems
     ./fingerprint
     ./hyprland
