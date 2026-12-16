@@ -29,6 +29,10 @@ update:
   export NIX_CONFIG=$'access-tokens = github.com='"$(gh auth token)"$'\ncommit-lock-file-summary = reference-update(flake): updates lock file'
   nh {{ if os() == "macos" { "darwin" } else { "os" } }} build --commit-lock-file $(printf -- '-U %s ' $inputs) .
 
+  # Fetch every locked input (including ones the build didn't need) so the
+  # nil LSP doesn't prompt "Some flake inputs are not available" in nvim
+  nix flake archive >/dev/null || echo "nix flake archive failed; nil may prompt to fetch inputs" >&2
+
 # Builds current revision of NixOs
 [linux]
 build:
