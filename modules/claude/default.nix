@@ -89,8 +89,20 @@ in {
             # Whole skill directory: SKILL.md loads files from references/.
             writing-technical-docs = "${inputs.rfc-skills}/skills/writing-technical-docs";
           };
-          # settings.json and ~/.claude.json stay hand-managed on purpose:
-          # no `settings` declared here.
+          settings = {
+            model = "opus";
+            tui = "fullscreen";
+            autoCompactWindow = 1000000;
+            permissions = {
+              deny = [ "Read(**/.envrc)" ];
+              defaultMode = "default";
+            };
+            attribution = {
+              pr = "";
+              sessionUrl = false;
+              commit = "";
+            };
+          };
         };
       };
     nixpkgs.allowUnfreePackages = [ "claude-code" "sentry-mcp-server" ];
